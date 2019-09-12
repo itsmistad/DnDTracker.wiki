@@ -78,3 +78,21 @@ public class UserObject : AbstractObject
 This persistable object has two properties: `Name` and `LastLogin`. Only `Name` is passed through the constructor when the `UserObject` is created.
 
 `FromDocument()` is the method that `DynamoDbPersister` uses when loading items from the table.
+
+Every object **needs** to have a table described in `TableMap`. Otherwise, the persister has nowhere to save or retrieve the object. For our example, we would add this to `TableMap.Load()`:
+```C#
+private void Load()
+{
+    Add<ConfigKeyObject>("configkeys");
+    Add<LogObject>("logs");
+    Add<UserObject>("users"); // <--
+}
+```
+
+### Saving a Persistable Object
+
+You can save any object by using the instance itself as the parameter:
+```C#
+var persister = Singleton.Get<DynamoDbPersister>();
+persister.Save(new YourObject(/* ... */)); // <--
+```
