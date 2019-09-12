@@ -32,7 +32,7 @@ var yourObject = JsonConvert.DeserializeObject<YourObject>(value);
 
 ### Retrieving All Persistable Objects by Type
 
-Simple. `T Scan<T>()` returns a `List<T>`:
+Simple. `Scan<T>()` returns a `List<T>`:
 ```C#
 var persister = Singleton.Get<DynamoDbPersister>();
 var results = persister.Scan<YourObject>(); // <--
@@ -77,4 +77,4 @@ public class UserObject : AbstractObject
 
 This persistable object has two properties: `Name` and `LastLogin`. Only `Name` is passed through the constructor when the `UserObject` is created.
 
-`FromDocument()` is the method that DynamoDbPersister uses when loading items from the table.
+`FromDocument()` is the method that `DynamoDbPersister` uses when loading items from the table.
