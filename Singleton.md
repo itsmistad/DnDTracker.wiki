@@ -16,7 +16,7 @@ var singleton = Singleton.Initialize()
 
 Singleton registration for unit tests is slightly different:
 1. For a unit test `Setup()`, use `.Override<T>(object o)`
-2. For any TextFixture (such as `UnitTestFixture`), use `.Add<T>(object o)` as shown in the section above.
+2. For any TestFixture (such as `UnitTestFixture`), use `.Add<T>(object o)` as shown in the section above.
 
 When setting up a unit test, you most likely will want to insert `Mock<>` services in place of real ones. This can be done by manipulating the unit test `MockSingleton`:
 
