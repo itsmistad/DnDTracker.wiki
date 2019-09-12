@@ -27,7 +27,7 @@ if (bool.TryParse(value, out var parsedValue)) // <--
     Log.Debug(parsedValue.ToString());
 
 // ... Example for a JSON object
-var json = JsonConvert.DeserializeObject<YourObject>(value);
+var yourObject = JsonConvert.DeserializeObject<YourObject>(value);
 ```
 
 ### Retrieving All Persistable Objects by Type
@@ -46,33 +46,33 @@ Persistable objects usually derive from `AbstractObject`, but at least need to d
 Here's a simple example, `UserObject`:
 
 ```C#
-    public class UserObject : AbstractObject
+public class UserObject : AbstractObject
+{
+    [DynamoDBProperty]
+    public string Name { get; set; }
+    [DynamoDBProperty]
+    public DateTime LastLogin { get; set; }
+
+    public UserObject() : base() { } // Required
+
+    public UserObject(string name)
     {
-        [DynamoDBProperty]
-        public string Name { get; set; }
-        [DynamoDBProperty]
-        public DateTime LastLogin { get; set; }
-
-        public UserObject() : base() { } // Required
-
-        public UserObject(string name)
-        {
-            Name = name;
-            LastLogin = DateTime.Now;
-        }
-
-        public new void FromDocument(Document document)
-        {
-            base.FromDocument(document); // Required
-
-            Name = document.TryGetValue("Name", out var entry) ?
-                entry.AsString() :
-                "";
-            LastLogin = document.TryGetValue("LastLogin", out entry) ?
-                entry.AsDateTime() :
-                DateTime.Now;
-        }
+        Name = name;
+        LastLogin = DateTime.Now;
     }
+
+    public new void FromDocument(Document document)
+    {
+        base.FromDocument(document); // Required
+
+        Name = document.TryGetValue("Name", out var entry) ?
+            entry.AsString() :
+            "";
+        LastLogin = document.TryGetValue("LastLogin", out entry) ?
+            entry.AsDateTime() :
+            DateTime.Now;
+    }
+}
 ```
 
 This persistable object has two properties: `Name` and `LastLogin`. Only `Name` is passed through the constructor when the `UserObject` is created.
