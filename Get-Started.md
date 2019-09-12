@@ -10,8 +10,8 @@
 
 ### [How do I create a new persistable object?](https://github.com/itsmistad/DnDTracker/wiki/Persisting-Objects#creating-a-new-persistable-object)
 
-### [How do I save a persistable object to Dynamo?](https://github.com/itsmistad/DnDTracker/wiki/Persisting-Objects#saving-a-persistable-object
+### [How do I save a persistable object to Dynamo?](https://github.com/itsmistad/DnDTracker/wiki/Persisting-Objects#saving-a-persistable-object)
 
 ### [How do I get the name of the current environment?](https://github.com/itsmistad/DnDTracker/wiki/Environment-Config#retrieving-the-current-environment-name)
 
-### How do I get something from the config?
+### [How do I get something from the config?](https://github.com/itsmistad/DnDTracker/wiki/Persisting-Objects#retrieving-a-persistable-object)
