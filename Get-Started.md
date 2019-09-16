@@ -15,3 +15,5 @@
 ### [How do I get the name of the current environment?](https://github.com/itsmistad/DnDTracker/wiki/Environment-Config#retrieving-the-current-environment-name)
 
 ### [How do I get something from the config?](https://github.com/itsmistad/DnDTracker/wiki/Persisting-Objects#retrieving-a-persistable-object)
+
+### [How do I create a new page?](https://github.com/itsmistad/DnDTracker/wiki/Creating-a-Page#creating-a-new-page)
