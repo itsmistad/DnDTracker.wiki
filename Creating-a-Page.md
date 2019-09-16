@@ -34,13 +34,13 @@ In this example, we want to create the Index.cshtml (view) and the ProfileContro
 
 ![new view visual studio](http://cdn.mistad.net/540126.png)
 
-3. Title it `Index` and leave the other fields blank. Click `Add`.
+3. Title it `Index` and leave the other fields blank. Click `Add`
 4. Create a new Controller in `Controllers` in VS. This is how the server handles client requests. Core logic belongs here.
 
 ![new controller visual studio](http://cdn.mistad.net/736418.png)
 
-5. Select `MVC Controller - Empty` and click `Add`.
-6. Name it `ProfileController`.
+5. Select `MVC Controller - Empty` and click `Add`
+6. Name it `ProfileController`
 7. Run it, and navigate to the `Profile` URI in your address bar. You should see this
 
 ![profile example](http://cdn.mistad.net/020438.png)
