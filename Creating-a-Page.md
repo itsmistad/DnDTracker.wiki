@@ -45,4 +45,4 @@ In this example, we want to create the Index.cshtml (view) and the ProfileContro
 
 ![profile example](http://cdn.mistad.net/020438.png)
 
-It is important to note that all C# in a .cshtml file is parsed *before* being sent to the client. If you need to do something to update the page while it's being view through client-only scripting, use Javascript and jQuery. If you need the server to update the client's page, use SignalR (not yet implemented).
+It is important to note that all C# in a .cshtml file is parsed *before* being sent to the client. If you need to do something to update the page while it's being viewed through client-only scripting, use Javascript and jQuery. If you need the server to update the client's page, use SignalR (not yet implemented).
