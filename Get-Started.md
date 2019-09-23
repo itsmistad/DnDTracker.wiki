@@ -18,10 +18,10 @@
 
 ### [How do I create a new page?](https://github.com/itsmistad/DnDTracker/wiki/Creating-a-Page#creating-a-new-page)
 
-### [How do I access and change a user's data?]()
+### [How do I access and change a user's data?](https://github.com/itsmistad/DnDTracker/wiki/Handling-User-Data)
 
-### [How do I use network.js to establish a client-server connection?]()
+### [How do I use network.js to establish a client-server connection?](https://github.com/itsmistad/DnDTracker/wiki/Connecting-Over-Network)
 
-### [How do I submit a GET/POST request to the server from the client?]()
+### [How do I submit a GET/POST request to the server from the client?](https://github.com/itsmistad/DnDTracker/wiki/Connecting-Over-Network)
 
-### [How do I duplicate the sign-out button on any page?]()
+### [How do I duplicate the sign-out button on any page?](https://github.com/itsmistad/DnDTracker/wiki/Google-Auth-Widgets)
