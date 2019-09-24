@@ -22,6 +22,6 @@
 
 ### [How do I use network.js to establish a client-server connection?](https://github.com/itsmistad/DnDTracker/wiki/Connecting-Over-Network)
 
-### [How do I submit a GET/POST request to the server from the client?](https://github.com/itsmistad/DnDTracker/wiki/Connecting-Over-Network)
+### [How do I use network.js to submit a GET/POST request to the server?](https://github.com/itsmistad/DnDTracker/wiki/Connecting-Over-Network)
 
 ### [How do I duplicate the sign-out button on any page?](https://github.com/itsmistad/DnDTracker/wiki/Google-Auth-Widgets)
