@@ -20,7 +20,7 @@ var results = persister.Scan<UserObject>(new Expression()
 Log.Debug($"Found {results.Count} users that matched the expression.");
 ```
 
-Unfortunately, the `ExpressionAttributeValues` field only supports DynamoDBEntry types. The types your want to query on must either have an implicit operator in `DynamoDBEntry` OR must derive from `DynamoDBEntry` with the proper conversion methods.
+Unfortunately, the `ExpressionAttributeValues` field only supports `DynamoDBEntry` types. The types you want to query on must either have an implicit operator in `DynamoDBEntry` OR must derive from `DynamoDBEntry` with the proper conversion methods.
 
 ### Retrieving User Data by GUID
 
@@ -88,7 +88,7 @@ var session = Singleton.Get<SessionService>();
 session.Set("ExampleVariable", 123, null, this);
 ```
 
-To modify the user's `UserObject`, retrieve it by GUID, modify any property, and use the `Save()` method in `DynamoDbPersister`:
+To modify the user's `UserObject`; retrieve it by GUID, modify any property, and use the `Save()` method in `DynamoDbPersister`:
 
 ```C#
 var persister = Singleton.Get<DynamoDbPersister>();
