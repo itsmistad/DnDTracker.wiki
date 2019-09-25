@@ -77,7 +77,7 @@ var session = Singleton.Get<SessionService>();
 Log.Debug(session.Get("UserEmail", "default_result@email.com", null, this));
 ```
 
-If you want to retrieve the user's data from the table, retrieve the `UserGuid` variable and follow the example here.
+If you want to retrieve the user's data from the table, retrieve the `UserGuid` variable and follow the example [here](https://github.com/itsmistad/DnDTracker/wiki/Handling-User-Data#retrieving-user-data-by-guid).
 
 ### Modifying User Data Through a Controller
 
