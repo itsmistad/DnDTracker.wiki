@@ -4,7 +4,7 @@ It is, however, possible to retrieve a specific user's data through a Condition 
 
 ### Retrieving User Data by Property
 
-The following example retrieves a list of users that matches an [AWS Condition Expression](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html) for `John * EXCEPT John Doe` and logs a debug message of the number of results found.
+The following example retrieves a list of users that match an [AWS Condition Expression](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html) for `John * EXCEPT John Doe` and logs a debug message of the number of results found.
 
 ```C#
 var persister = Singleton.Get<DynamoDbPersister>();
@@ -67,8 +67,41 @@ In the following example, example data is pulled from the user's AppState throug
 </div>
 ```
 
+The end of the C# block will (1) ensure the user is logged in, (2) retrieve the user from the table, and (3) assign the UserObject's `FirstName` to `userFirstName`. If the user was not found in the table, `userFirstName` will be set to "my dood". If the user is not logged in, `userFirstName` will be set to "stranger".
+
 ### Retrieving User Data Through a Controller
 
+This is similar to the example above:
+```C#
+var session = Singleton.Get<SessionService>();
+Log.Debug(session.Get("UserEmail", "default_result@email.com", null, this));
+```
 
+If you want to retrieve the user's data from the table, retrieve the `UserGuid` variable and follow the example here.
 
 ### Modifying User Data Through a Controller
+
+To modify the user's AppState for their current session, use the `Set()` method in `SessionService` with the variable name and value:
+
+```C#
+var session = Singleton.Get<SessionService>();
+session.Set("ExampleVariable", 123, null, this);
+```
+
+To modify the user's `UserObject`, retrieve it by GUID, modify any property, and use the `Save()` method in `DynamoDbPersister`:
+
+```C#
+var persister = Singleton.Get<DynamoDbPersister>();
+var session = Singleton.Get<SessionService>();
+var guid = session.Get("UserGuid", "", null, this);
+
+if (guid != "") // If the user is logged in...
+{
+    var user = persister.Get<UserObject>(Guid.Parse(guid));
+    if (user != null) // If the user's data was found in the table...
+    {
+        user.FirstName = "John"; // Modify some fields and properties.
+        persister.Save(user);
+    }
+}
+```
