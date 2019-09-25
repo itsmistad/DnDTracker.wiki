@@ -1,4 +1,4 @@
-DnDTracker is designed for SignalR and ajax integration.
+DnDTracker is designed with SignalR and ajax integration in mind.
 
 The following three sections (_Receiving Client Events_, _Sending Events to Clients_, and _Setting up SignalR in a View_) describe the implementation of SignalR's patterns. SignalR is a library that enables RPC communication for on-event handling.
 
