@@ -2,7 +2,7 @@ DnDTracker is designed with SignalR and ajax integration in mind.
 
 The following three sections (_Receiving Client Events_, _Sending Events to Clients_, and _Setting up SignalR in a View_) describe the implementation of SignalR's patterns. SignalR is a library that enables RPC communication for on-event handling.
 
-The last section (_Setting up `POST` and `GET` in a Controller_ and _Using `POST` and `GET` in a View_) describes ajax implementation for HTTP requests, a method of by-request communication.
+The last two sections (_Setting up `POST` and `GET` in a Controller_ and _Using `POST` and `GET` in a View_) describes ajax implementation for HTTP requests, a method of by-request communication.
 
 ### Receiving Client Events
 
